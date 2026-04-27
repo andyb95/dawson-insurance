@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(npm install *)",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "Bash(mv next.config.ts next.config.mjs)",
+      "Bash(node -e \"const fs=require\\('fs'\\); let c=fs.readFileSync\\('next.config.mjs','utf8'\\); c=c.replace\\('import type { NextConfig } from \\\\\"next\\\\\";','/** @type {import\\(\\\\\"next\\\\\"\\).NextConfig} */'\\).replace\\(': NextConfig',''\\); fs.writeFileSync\\('next.config.mjs',c\\);\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "Bash(node -e \"const fm = require\\('./node_modules/framer-motion/package.json'\\); console.log\\(fm.version, fm.main, fm.module\\)\")"
+    ]
+  }
+}

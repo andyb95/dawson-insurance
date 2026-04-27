@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+html {
+  scroll-behavior: smooth;
+  /* clip does not create a scroll container, so Framer Motion's IntersectionObserver
+     still uses the viewport as root — keeps whileInView working correctly */
+  overflow-x: clip;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: clip;
+  color: #1a1a2e;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f0f7ff;
+}
+::-webkit-scrollbar-thumb {
+  background: #1d6fb5;
+  border-radius: 3px;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gold text-navy font-700 px-8 py-3 rounded-full text-sm uppercase tracking-widest transition-all duration-300 hover:bg-yellow-400 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-outline {
+    @apply border-2 border-white text-white font-600 px-8 py-3 rounded-full text-sm uppercase tracking-widest transition-all duration-300 hover:bg-white hover:text-navy hover:shadow-lg hover:-translate-y-0.5;
+  }
+  .section-label {
+    @apply text-blue-accent font-semibold text-sm uppercase tracking-[0.2em] mb-3;
+  }
+  .section-title {
+    @apply text-navy font-800 text-3xl md:text-4xl lg:text-5xl leading-tight;
+  }
+}
+
+@layer utilities {
+  .font-700 { font-weight: 700; }
+  .font-600 { font-weight: 600; }
+  .font-800 { font-weight: 800; }
+  .font-900 { font-weight: 900; }
+}
